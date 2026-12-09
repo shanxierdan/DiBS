@@ -7,9 +7,7 @@ depend on hardware and software builds.
 
 ## Assets
 
-The public asset URLs are pending. `asset-checksums.json` identifies the
-checked local copies by logical archive path. The placement below is relative
-to the repository root.
+Assets are available in the versioned [model repository](https://huggingface.co/BoLiu0349/DiBS-models/tree/d3694ded0776a038242c5c81cf75110f17517ce1) and [dataset repository](https://huggingface.co/datasets/BoLiu0349/DiBS-data/tree/abde64f3423c9f6c3e37e839b49d77841b82da1c). Sign in to Hugging Face with an account that has access to both repositories. Each snapshot includes `SHA256SUMS.json` for file verification. The placement below is relative to the repository root.
 
 | Asset | Local placement |
 | --- | --- |
@@ -21,9 +19,7 @@ to the repository root.
 | SAT checkpoint directory, 500-case manifest and test SQLite | Any paths supplied by the Table 3 command |
 
 `export_sat_test.py` extracts the 500 frozen test cases from the original SAT
-corpus database with the existing IDs, CNF blobs and labels. SATL??IB and
-CSPBenchmarks provenance and redistribution terms should be recorded in the
-dataset card before uploading the test inputs.
+corpus database with the existing IDs, CNF blobs and labels. The dataset repository also supplies the extracted file at `sat/test/test.sqlite`.
 
 ## Solver builds
 

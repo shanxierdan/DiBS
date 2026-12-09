@@ -10,9 +10,7 @@ used for Table 1 and Table 3 of the current manuscript.
 | Table 3 | Six native/DiBS SAT solver pairs, 500 formulas, 24 balanced rounds | `python -m experiments.sat.run_formal_test` |
 
 [Reproduction guide](reproduce/README.md) lists the versioned input assets,
-solver builds, commands and aggregation steps. Model weights, test inputs
-and generated runs are stored separately. Public model/data download links
-are pending. The reproduction commands require the frozen assets and external
+solver builds, commands and aggregation steps. Download the versioned [model checkpoints](https://huggingface.co/BoLiu0349/DiBS-models/tree/d3694ded0776a038242c5c81cf75110f17517ce1) and [datasets](https://huggingface.co/datasets/BoLiu0349/DiBS-data/tree/abde64f3423c9f6c3e37e839b49d77841b82da1c) from Hugging Face. Both repositories require granted access. The reproduction commands require the frozen assets and external
 solver dependencies described in the guide.
 
 For a smaller installation, run the Choco Sudoku solver directly with Python
