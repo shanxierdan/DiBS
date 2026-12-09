@@ -1,0 +1,51 @@
+diff --git a/chuffed/flatzinc/fzn-chuffed.cpp b/chuffed/flatzinc/fzn-chuffed.cpp
+index c2415b3..60d6e1b 100644
+--- a/chuffed/flatzinc/fzn-chuffed.cpp
++++ b/chuffed/flatzinc/fzn-chuffed.cpp
+@@ -9,6 +9,11 @@
+ #include <cstdio>
+ #include <cstdlib>
+ #include <exception>
++#include <chrono>
++#include <fstream>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <unistd.h>
+ #include <iostream>
+ #include <ostream>
+ #include <sstream>
+@@ -113,6 +118,34 @@ std::string get_bv_string(const BoolView& b, bool tryIntDom) {
+ }
+ 
+ int main(int argc, char** argv) {
++	if (argc == 3 && std::string(argv[1]) == "--dibs-batch") {
++		std::ifstream manifest(argv[2]);
++		if (!manifest) return 2;
++		std::string filename;
++		int index = 0;
++		auto started = std::chrono::steady_clock::now();
++		while (std::getline(manifest, filename)) {
++			if (filename.empty()) continue;
++			std::cout.flush();
++			std::cerr.flush();
++			pid_t child = fork();
++			if (child < 0) return 4;
++			if (child == 0) {
++				char* one[] = {argv[0], const_cast<char*>(filename.c_str()), nullptr};
++				int status = main(2, one);
++				std::cout.flush();
++				std::cerr.flush();
++				_exit(status);
++			}
++			int status = 0;
++			if (waitpid(child, &status, 0) != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0) return 5;
++			std::cout << "%%%dibs-puzzle-end: " << index++ << std::endl;
++		}
++		auto elapsed = std::chrono::duration<double, std::milli>(
++			std::chrono::steady_clock::now() - started).count();
++		std::cerr << "DIBS_BATCH_WORK_MS," << index << "," << elapsed << std::endl;
++		return 0;
++	}
+ 	try {
+ 		// Make a copy of the arguments for posterity.
+ 		std::string commandLine;

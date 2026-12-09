@@ -1,0 +1,14 @@
+diff --git a/src/main/java/main/Head.java b/src/main/java/main/Head.java
+index 45066f5..344acc1 100644
+--- a/src/main/java/main/Head.java
++++ b/src/main/java/main/Head.java
+@@ -334,7 +334,8 @@ public class Head extends Thread {
+ 	/**
+ 	 * The object that allows us to get (through a map) all available classes that inherit from a class
+ 	 */
+-	public AvailableClasses availableClasses = new AvailableClasses();
++	private static final AvailableClasses SHARED_AVAILABLE_CLASSES = new AvailableClasses();
++	public AvailableClasses availableClasses = SHARED_AVAILABLE_CLASSES;
+ 
+ 	/**
+ 	 * The object that stores information (through maps) about shared data structures, concerning intension, extension and MDD constraints

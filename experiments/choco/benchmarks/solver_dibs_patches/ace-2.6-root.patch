@@ -1,0 +1,52 @@
+diff --git a/src/main/java/solver/DiBSRootAdvice.java b/src/main/java/solver/DiBSRootAdvice.java
+new file mode 100644
+index 0000000..45071b2
+--- /dev/null
++++ b/src/main/java/solver/DiBSRootAdvice.java
+@@ -0,0 +1,18 @@
++package solver;
++
++/** One optional root-value recommendation, reset between independent puzzles. */
++public final class DiBSRootAdvice {
++    public static volatile int cell = -1;
++    public static volatile int digit = 0;
++    public static volatile boolean seen = false;
++    public static volatile boolean used = false;
++    public static volatile int actualCell = -1;
++
++    public static void reset(int targetCell, int targetDigit) {
++        cell = targetCell;
++        digit = targetDigit;
++        seen = false;
++        used = false;
++        actualCell = -1;
++    }
++}
+diff --git a/src/main/java/solver/Solver.java b/src/main/java/solver/Solver.java
+index 545ccdd..89388f5 100644
+--- a/src/main/java/solver/Solver.java
++++ b/src/main/java/solver/Solver.java
+@@ -1244,6 +1244,23 @@ public class Solver implements ObserverOnBacktracksSystematic {
+ 				} else {
+ 					profiler.before();
+ 					int a = x.heuristic.bestValueIndex();
++					if (depth() == 0 && !DiBSRootAdvice.seen) {
++						DiBSRootAdvice.seen = true;
++						String cellId = x.id();
++						int left = cellId.indexOf('['), middle = cellId.indexOf(']', left + 1);
++						int right = cellId.indexOf(']', middle + 1);
++						int gridCell = left >= 0 && middle >= 0 && right >= 0
++							? 9 * Integer.parseInt(cellId.substring(left + 1, middle))
++							  + Integer.parseInt(cellId.substring(middle + 2, right)) : -1;
++						DiBSRootAdvice.actualCell = gridCell;
++						if (gridCell == DiBSRootAdvice.cell && DiBSRootAdvice.digit >= 1) {
++							int advised = x.dom.toIdxIfPresent(DiBSRootAdvice.digit);
++							if (advised >= 0) {
++								a = advised;
++								DiBSRootAdvice.used = true;
++							}
++						}
++					}
+ 					profiler.afterSelectingValue();
+ 					boolean consistent = tryAssignment(x, a, false);
+ 					if (consistent == false)

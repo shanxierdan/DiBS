@@ -1,0 +1,28 @@
+diff --git a/ortools/sat/cp_model.proto b/ortools/sat/cp_model.proto
+--- a/ortools/sat/cp_model.proto
++++ b/ortools/sat/cp_model.proto
+@@ -820,6 +820,7 @@ message CpSolverResponse {
+   int64 num_fixed_booleans = 31;
+   int64 num_conflicts = 11;
+   int64 num_branches = 12;
++  int64 num_backtracks = 32;
+   int64 num_binary_propagations = 13;
+   int64 num_integer_propagations = 14;
+   int64 num_restarts = 24;
+diff --git a/ortools/sat/cp_model_solver.cc b/ortools/sat/cp_model_solver.cc
+--- a/ortools/sat/cp_model_solver.cc
++++ b/ortools/sat/cp_model_solver.cc
+@@ -2320,5 +2320,6 @@ void RegisterSearchStatisticCallback(Model* global_model) {
+           response->set_num_fixed_booleans(sat_solver->NumFixedVariables());
+           response->set_num_branches(sat_solver->num_branches());
+           response->set_num_conflicts(sat_solver->num_failures());
++          response->set_num_backtracks(sat_solver->num_backtracks());
+           response->set_num_binary_propagations(sat_solver->num_propagations());
+           response->set_num_restarts(sat_solver->num_restarts());
+@@ -2328,5 +2329,6 @@ void RegisterSearchStatisticCallback(Model* global_model) {
+           response->set_num_fixed_booleans(0);
+           response->set_num_branches(0);
+           response->set_num_conflicts(0);
++          response->set_num_backtracks(0);
+           response->set_num_binary_propagations(0);
+           response->set_num_restarts(0);

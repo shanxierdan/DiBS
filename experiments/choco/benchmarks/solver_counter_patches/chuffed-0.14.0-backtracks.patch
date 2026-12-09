@@ -1,0 +1,37 @@
+diff --git a/chuffed/core/sat.cpp b/chuffed/core/sat.cpp
+index 347e8a5..b1c9fc0 100644
+--- a/chuffed/core/sat.cpp
++++ b/chuffed/core/sat.cpp
+@@ -476,6 +476,7 @@ void SAT::btToLevel(int level) {
+ 	if (decisionLevel() <= level) {
+ 		return;
+ 	}
++	backtrack_events++;
+ 
+ 	for (int l = trail.size(); l-- > level + 1;) {
+ 		untrailToPos(trail[l], 0);
+diff --git a/chuffed/core/sat.h b/chuffed/core/sat.h
+index ff6b07a..973822d 100644
+--- a/chuffed/core/sat.h
++++ b/chuffed/core/sat.h
+@@ -118,7 +118,7 @@ public:
+ 
+ 	// Statistics
+ 	int bin_clauses{0}, tern_clauses{0}, long_clauses{0}, learnt_clauses{0};
+-	long long int propagations{0}, back_jumps{0}, nrestarts{0}, next_simp_db{100000};
++	long long int propagations{0}, back_jumps{0}, backtrack_events{0}, nrestarts{0}, next_simp_db{100000};
+ 	long long int clauses_literals{0}, learnts_literals{0}, max_literals{0}, tot_literals{0};
+ 	double avg_depth{100};
+ 	double confl_rate{1000};
+diff --git a/chuffed/core/stats.cpp b/chuffed/core/stats.cpp
+index 94cbf72..20d9864 100644
+--- a/chuffed/core/stats.cpp
++++ b/chuffed/core/stats.cpp
+@@ -30,6 +30,7 @@ void Engine::printStats() {
+ 	printf("%%%%%%mzn-stat: nogoods=%lld\n",
+ 				 conflicts);  // TODO: Is this correct (e.g., sat.learnts.size())
+ 	printf("%%%%%%mzn-stat: backjumps=%lld\n", sat.back_jumps);
++	printf("%%%%%%mzn-stat: backtracks=%lld\n", sat.backtrack_events);
+ 	printf("%%%%%%mzn-stat: peakMem=%.2f\n", memUsed());
+ 	printf("%%%%%%mzn-stat: time=%.3f\n", to_sec(total_time));
+ 	printf("%%%%%%mzn-stat: initTime=%.3f\n", to_sec(init_time));

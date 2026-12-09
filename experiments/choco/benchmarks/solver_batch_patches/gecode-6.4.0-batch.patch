@@ -1,0 +1,38 @@
+diff --git a/tools/flatzinc/fzn-gecode.cpp b/tools/flatzinc/fzn-gecode.cpp
+index 3bd8fb134d..9191e11929 100755
+--- a/tools/flatzinc/fzn-gecode.cpp
++++ b/tools/flatzinc/fzn-gecode.cpp
+@@ -33,6 +33,8 @@
+ 
+ #include <iostream>
+ #include <fstream>
++#include <chrono>
++#include <string>
+ #include <gecode/flatzinc.hh>
+ 
+ using namespace std;
+@@ -40,6 +42,24 @@ using namespace Gecode;
+ 
+ int main(int argc, char** argv) {
+ 
++  if (argc == 3 && std::string(argv[1]) == "--dibs-batch") {
++    std::ifstream manifest(argv[2]);
++    if (!manifest) return 2;
++    std::string filename;
++    int index = 0;
++    auto started = std::chrono::steady_clock::now();
++    while (std::getline(manifest, filename)) {
++      if (filename.empty()) continue;
++      char* one[] = {argv[0], const_cast<char*>(filename.c_str()), nullptr};
++      if (main(2, one) != 0) return 3;
++      std::cout << "%%%dibs-puzzle-end: " << index++ << std::endl;
++    }
++    auto elapsed = std::chrono::duration<double, std::milli>(
++        std::chrono::steady_clock::now() - started).count();
++    std::cerr << "DIBS_BATCH_WORK_MS," << index << "," << elapsed << std::endl;
++    return 0;
++  }
++
+   Support::Timer t_total;
+   t_total.start();
+   FlatZinc::FlatZincOptions opt("Gecode/FlatZinc");

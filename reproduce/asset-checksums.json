@@ -1,0 +1,11 @@
+{
+  "table1/sudoku-student.pt": "31ef91f4ff086b01c19a0169c60c0f7b2ccf90544e06d667c71689a7cd04b95c",
+  "table1/pregate.weights": "1ec163dfa84530763f0fb0a22b91f06e1dcd79f9354f726529883d055fc571ed",
+  "table1/test_input.tsv": "9e6cb434c1a32e39c5dfb615cf3dcef89edcba717e7564cce127e9ef8550b34f",
+  "table1/test.txt": "9df7721d011d1048a2682f68ceab43c393d1235dfc8ab9776af2946b0e146cfc",
+  "table1/ace_root_cells.txt": "37f194df061346169465e50382b9653e4fc19b51485ac875dc0708db7c5ebdef",
+  "table3/manifest_500.json": "aa067f6e3ec14e759fbf7a46e37e01a9421dad2835ce381eb15762ef582f92b0",
+  "table3/checkpoint/checkpoint": "78fdb1e081e9fc8d4e10e3bca4fe00117a236ddc4726bbf75594db19ae1be665",
+  "table3/checkpoint/ckpt-1.data-00000-of-00001": "7e847138bdc55888edbf3018ed490c821c172ebf25a40f846d190bea3598267c",
+  "table3/checkpoint/ckpt-1.index": "3da66e3732c2438b32ae4c777d31cc254e69a8b0b2009c61089d9717ab14585e"
+}

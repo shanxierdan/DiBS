@@ -1,0 +1,42 @@
+{
+  "methods": [
+    {
+      "worker": "choco",
+      "engine": "CP",
+      "guided": "repair"
+    },
+    {
+      "worker": "choco",
+      "engine": "LCG",
+      "guided": "repair"
+    },
+    {
+      "worker": "gecode",
+      "engine": "Gecode",
+      "guided": "repair"
+    },
+    {
+      "worker": "jacop",
+      "engine": "JaCoP",
+      "guided": "repair"
+    },
+    {
+      "worker": "g42",
+      "engine": "Glucose4.2.1",
+      "guided": "model_seed"
+    },
+    {
+      "worker": "maplechrono",
+      "engine": "MapleChrono",
+      "guided": "model_seed"
+    }
+  ],
+  "formula_count": 500,
+  "rounds": 24,
+  "steps": 1,
+  "width": 64,
+  "inner_rounds": 16,
+  "test_search_cap_seconds": 1,
+  "pysat_library": "experiments/sat/third_party/pysat_deadline/patched",
+  "manifest_sha256": "aa067f6e3ec14e759fbf7a46e37e01a9421dad2835ce381eb15762ef582f92b0"
+}

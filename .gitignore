@@ -13,10 +13,21 @@ __pycache__/
 
 archive/
 backup/
-experiments/
 DiBS/results/
 
 dataset/*
 !dataset/.gitkeep
 model/*
 !model/.gitkeep
+
+.deps/
+runs/
+experiments/**/results/
+experiments/**/datasets/
+experiments/sat/data/
+experiments/sat/solvers/
+experiments/sat/third_party/
+*.class
+*.so
+*.sqlite*
+*.csv
