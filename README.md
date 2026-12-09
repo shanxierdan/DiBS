@@ -24,13 +24,39 @@ DiBS combines the two approaches:
 The current implementation includes the Sudoku solver and an adaptation of the
 same branch-ordering principle to satisfiable 3-SAT instances.
 
+## Run solver-conditioned DiBS on Sudoku
+
+The `dibs_choco` package runs batched root-value guidance with the compact
+search-cost student. Choco propagates the constraints and selects a variable.
+Python scores the legal values from the propagated state, and Choco tries the
+preferred value first before continuing its complete search.
+
+Use Python 3.10+, a JDK with Java source-file support (Java 17 or newer),
+the [Choco Solver 6.0.2 JAR with dependencies](https://repo.maven.apache.org/maven2/org/choco-solver/choco-solver/6.0.2/choco-solver-6.0.2-jar-with-dependencies.jar),
+and a compatible solver-conditioned student checkpoint. The checkpoint is
+supplied separately and contains the model state dictionary under `model`
+and its constructor arguments under `architecture`.
+
+```sh
+python -m pip install "torch>=2.6" numpy
+python -m dibs_choco.run --input puzzles.txt --output solutions.csv \
+  --checkpoint model/student.pt --choco-jar /path/to/choco-solver-6.0.2-jar-with-dependencies.jar
+```
+
+Each input line contains 81 digits in row-major order, with zero for an empty
+cell. For a puzzle with a known unique solution, a tab and its 81-digit solution
+can follow the puzzle to enable an exact-answer check. The CSV includes the
+solution and solver counters for each input ID. Use solvable puzzles. Pass
+`--device cuda:0` for GPU inference, `--lcg` for Choco's lazy clause generation
+backend, or `--pregate path/to/gate.weights` to supply compatible gate weights.
+
 ## Repository Structure
 
 ```text
-.
-├── DiBS/       # DiBS solver and experiment programs
-├── dataset/    # placeholder for local datasets
-└── model/      # placeholder for local checkpoints
+DiBS/        Original DiBS implementation and experiment entry points
+dibs_choco/  Solver-conditioned student and Choco runtime
+dataset/     Placeholder for local datasets
+model/       Placeholder for local checkpoints
 ```
 
 Datasets, pretrained checkpoints, generated outputs, and third-party model
